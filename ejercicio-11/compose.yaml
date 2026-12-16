@@ -1,0 +1,17 @@
+services:
+  lb:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./conf:/etc/nginx/conf.d:ro
+    depends_on:
+      - contador
+
+  contador:
+    image: php:8.3-cli-alpine
+    command: php -S 0.0.0.0:8000 /app/index.php
+    volumes:
+      - ./contador:/app:ro
+    deploy:
+      replicas: 3

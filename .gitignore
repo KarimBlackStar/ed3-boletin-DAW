@@ -2,3 +2,4 @@
 .idea/
 *.log
 .DS_Store
+ejercicio-12/certs/*.key
